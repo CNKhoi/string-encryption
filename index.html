@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mã hóa và giải mã chuỗi</title>
+  <!-- Link to Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Mã hóa chuỗi</h2>
+  <div class="form-group">
+    <label for="inputString">Nhập chuỗi:</label>
+    <input type="text" id="inputString" class="form-control">
+    <button class="btn btn-primary mt-2" onclick="encode()">Mã hóa</button>
+    <input type="text" id="encodedString" class="form-control mt-2" placeholder="Chuỗi đã mã hóa" readonly>
+  </div>
+</div>
+
+<div class="container mt-5">
+  <h2>Giải mã chuỗi</h2>
+  <div class="form-group">
+    <label for="inputEncodedString">Nhập chuỗi đã mã hóa:</label>
+    <input type="text" id="inputEncodedString" class="form-control">
+    <button class="btn btn-success mt-2" onclick="decode()">Giải mã</button>
+    <input type="text" id="decodedString" class="form-control mt-2" placeholder="Chuỗi giải mã" readonly>
+  </div>
+</div>
+
+<!-- Link to Bootstrap JS and Popper.js -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+<script>
+  function encode() {
+    var inputString = document.getElementById('inputString').value;
+    try {
+      var encodedString = btoa(unescape(encodeURIComponent(inputString)));
+      document.getElementById('encodedString').value = encodedString;
+    } catch (error) {
+      alert('Lỗi khi mã hóa: ' + error.message);
+    }
+  }
+
+  function decode() {
+    var inputEncodedString = document.getElementById('inputEncodedString').value;
+    try {
+      var decodedString = decodeURIComponent(escape(atob(inputEncodedString)));
+      document.getElementById('decodedString').value = decodedString;
+    } catch (error) {
+      alert('Lỗi khi giải mã: ' + error.message);
+    }
+  }
+</script>
+
+</body>
+</html>
